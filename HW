@@ -1,0 +1,77 @@
+using System;
+
+namespace HW
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            bool isAuthorized = false;
+            string password = "1234";
+
+            while (true)
+            {
+                if (!isAuthorized)
+                {
+                    Console.WriteLine("1. View products");
+                    Console.WriteLine("2. About");
+                    Console.WriteLine("3. Help");
+                    Console.WriteLine("0. Exit");
+                }
+                else
+                {
+                    Console.WriteLine("1. View profile");
+                    Console.WriteLine("2. Change password");
+                    Console.WriteLine("3. Edit data");
+                    Console.WriteLine("0. Exit");
+                }
+
+                string choice = Console.ReadLine();
+
+                if (!isAuthorized)
+                {
+                    if (choice == "1" || choice == "2" || choice == "3")
+                    {
+                        Console.Write("Enter password: ");
+                        string input = Console.ReadLine();
+
+                        if (input == password)
+                        {
+                            isAuthorized = true;
+                            Console.WriteLine("Login success");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Wrong password");
+                        }
+                    }
+                    else if (choice == "0")
+                    {
+                        break;
+                    }
+                }
+                else
+                {
+                    if (choice == "1")
+                    {
+                        Console.WriteLine("Profile data");
+                    }
+                    else if (choice == "2")
+                    {
+                        Console.Write("New password: ");
+                        password = Console.ReadLine();
+                        Console.WriteLine("Password changed");
+                    }
+                    else if (choice == "3")
+                    {
+                        Console.WriteLine("Data edited");
+                    }
+                    else if (choice == "0")
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+} 
